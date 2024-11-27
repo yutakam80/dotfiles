@@ -32,3 +32,9 @@ ln -s $dotfiles_folder/git/.gitconfig $HOME/.gitconfig
 echo "Symlinking .gitignore file"
 rm -rf $HOME/.gitignore
 ln -s $dotfiles_folder/git/.gitignore $HOME/.gitignore
+
+# asdf
+echo "Symlinking .asdfrc file"
+rm -rf $HOME/.asdfrc
+ln -s $dotfiles_folder/asdf/.asdfrc $HOME/.asdfrc
+
