@@ -46,8 +46,6 @@ defaults write com.apple.finder ShowRecentTags -bool false
 defaults write com.apple.finder WarnOnEmptyTrash -bool false
 ## Finder のタイトルバーにフルパスを表示する
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
-## スペルの訂正を無効にする
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 
 # iCloud
 ## デフォルトの保存先をiCloudからローカルのストレージに変更
@@ -55,4 +53,6 @@ defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 
 # Music
 ## Apple Musicが勝手に立ち上がらないようにする
-launchctl unload -w /System/Library/LaunchAgents/com.apple.rcd.plist
+## (SIP 有効下では /System 配下の plist を unload できないため、ユーザー領域で無効化する)
+launchctl disable gui/$(id -u)/com.apple.rcd
+launchctl bootout gui/$(id -u)/com.apple.rcd 2>/dev/null || true

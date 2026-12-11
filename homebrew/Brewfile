@@ -1,7 +1,5 @@
 cask_args appdir: "/Applications"
 
-tap "homebrew/bundle"
-
 # CLI
 brew "diff-so-fancy"
 brew "gh"
@@ -35,7 +33,6 @@ cask "notion"
 cask "obs"
 cask "raycast"
 cask "react-native-debugger"
-cask "shiftit"
 cask "visual-studio-code"
 cask "zoom"
 

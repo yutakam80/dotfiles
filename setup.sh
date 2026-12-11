@@ -1,4 +1,5 @@
 #!/bin/sh
+cd "$(dirname "$0")" || exit 1
 source ./config.sh
 
 # macOS
@@ -22,7 +23,7 @@ fi
 brew update
 
 echo "Installing Brew packages"
-brew bundle --file=homebrew/Brewfile
+brew bundle --file=$dotfiles_folder/homebrew/Brewfile
 
 # Git
 echo "Symlinking .gitconfig file"
@@ -38,6 +39,9 @@ echo "Symlinking mise config"
 mkdir -p $HOME/.config/mise
 rm -rf $HOME/.config/mise/config.toml
 ln -s $dotfiles_folder/mise/config.toml $HOME/.config/mise/config.toml
+
+echo "Installing mise tools"
+/opt/homebrew/bin/mise install
 
 # Hammerspoon
 echo "Symlinking Hammerspoon config"
