@@ -26,13 +26,11 @@ cask "blackhole-2ch"
 cask "claude"
 cask "figma"
 cask "firefox"
-cask "google-chrome"
 cask "hammerspoon"
 cask "imageoptim"
 cask "notion"
 cask "obs"
 cask "raycast"
-cask "react-native-debugger"
 cask "visual-studio-code"
 cask "zoom"
 
@@ -42,7 +40,6 @@ mas "Amphetamine", id: 937984704
 mas "DaisyDisk", id: 411643860
 mas "Display Menu", id: 549083868
 mas "JoyKeyMapper", id: 1511416593
-mas "JPEGmini", id: 498944723
 mas "LINE", id: 539883307
 mas "Mactracker", id: 430255202
 mas "PNG mini", id: 530839610
