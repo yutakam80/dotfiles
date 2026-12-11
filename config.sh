@@ -1,2 +1,2 @@
 #!/bin/bash
-dotfiles_folder="/Users/$(whoami)/git/dotfiles"
+dotfiles_folder="$HOME/git/dotfiles"

@@ -58,28 +58,11 @@ precmd () { vcs_info }
 PROMPT="%{${fg[blue]}%}[%~]%{${reset_color}%}"
 PROMPT=$PROMPT'${vcs_info_msg_0_}'
 
-function llvm (){
-    export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
-    export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
-    export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
-}
-
-# bun completions
-[ -s "/Users/yutakam80/.bun/_bun" ] && source "/Users/yutakam80/.bun/_bun"
-
-# bun
-export BUN_INSTALL="/Users/yutakam80/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-export PATH="$HOME/Library/Python/3.8/bin:$PATH"
-export PATH="/opt/homebrew/opt/ffmpeg@4/bin:$PATH"
-export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
-
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/yutakam80/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/yutakam80/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/yutakam80/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/yutakam80/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
 # mise
 eval "$(/opt/homebrew/bin/mise activate zsh)"

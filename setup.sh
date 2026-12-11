@@ -14,8 +14,8 @@ ln -s $dotfiles_folder/zsh/.zprofile $HOME/.zprofile
 
 # Homebrew
 echo "Installing Homebrew"
-if test ! $(which brew); then
-  /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+if ! command -v brew >/dev/null 2>&1; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
@@ -38,3 +38,9 @@ echo "Symlinking mise config"
 mkdir -p $HOME/.config/mise
 rm -rf $HOME/.config/mise/config.toml
 ln -s $dotfiles_folder/mise/config.toml $HOME/.config/mise/config.toml
+
+# Hammerspoon
+echo "Symlinking Hammerspoon config"
+mkdir -p $HOME/.hammerspoon
+rm -rf $HOME/.hammerspoon/init.lua
+ln -s $dotfiles_folder/hammerspoon/init.lua $HOME/.hammerspoon/init.lua
