@@ -46,9 +46,6 @@ autoload -U down-line-or-beginning-search
 zle -N down-line-or-beginning-search
 bindkey "^[[B" down-line-or-beginning-search
 
-# asdf
-. $(brew --prefix asdf)/libexec/asdf.sh
-
 # git
 autoload -Uz vcs_info
 setopt prompt_subst
@@ -67,12 +64,6 @@ function llvm (){
     export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
 }
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/yutakam80/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/yutakam80/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/yutakam80/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/yutakam80/google-cloud-sdk/completion.zsh.inc'; fi
-
 # bun completions
 [ -s "/Users/yutakam80/.bun/_bun" ] && source "/Users/yutakam80/.bun/_bun"
 
@@ -83,3 +74,12 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/Library/Python/3.8/bin:$PATH"
 export PATH="/opt/homebrew/opt/ffmpeg@4/bin:$PATH"
 export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/yutakam80/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/yutakam80/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/yutakam80/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/yutakam80/google-cloud-sdk/completion.zsh.inc'; fi
+
+# mise
+eval "$(/opt/homebrew/bin/mise activate zsh)"

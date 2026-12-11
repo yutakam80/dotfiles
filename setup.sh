@@ -33,8 +33,8 @@ echo "Symlinking .gitignore file"
 rm -rf $HOME/.gitignore
 ln -s $dotfiles_folder/git/.gitignore $HOME/.gitignore
 
-# asdf
-echo "Symlinking .asdfrc file"
-rm -rf $HOME/.asdfrc
-ln -s $dotfiles_folder/asdf/.asdfrc $HOME/.asdfrc
-
+# mise
+echo "Symlinking mise config"
+mkdir -p $HOME/.config/mise
+rm -rf $HOME/.config/mise/config.toml
+ln -s $dotfiles_folder/mise/config.toml $HOME/.config/mise/config.toml

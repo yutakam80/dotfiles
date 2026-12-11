@@ -7,7 +7,7 @@ tap "homebrew/core"
 
 brew "mas"
 brew "mysql"
-brew "asdf"
+brew "mise"
 brew "yarn"
 brew "zplug"
 
